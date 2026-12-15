@@ -636,7 +636,7 @@
         <div class="panel-icon" id="iconLeadsPeriodo"></div>
         <div class="panel-title"><h2>Leads recibidos de campañas por periodo</h2><p class="panel-sub">Mide que esté entrando el volumen de leads correctos.</p></div>
       </div>
-      <p class="help"><b style="color:var(--ink-soft)">Objetivo: 263 leads de formulario al mes</b><br>Cuántos leads de campañas se recibieron en el periodo, en este embudo. Solo cuenta los leads que llegaron por formulario (etiqueta «Mundexo Form» o «Meta»), estén hoy en la etapa que estén. Los que escribieron directo por WhatsApp no traen esas etiquetas. Las dos sumas tienen que coincidir: es la misma población de leads, nada más que el desglose es distinto. Solo cuenta leads de formulario, así que el total es menor que en «Tiempos de respuesta», que cuenta todos los leads que entran (también los que escriben directo por WhatsApp). Todo el equipo usa una sola cuenta de Kommo: no hay desglose por persona.</p>
+      <p class="help"><b style="color:var(--ink-soft)">Objetivo: 263 leads de formulario al mes</b><br>Cuántos leads de campañas se recibieron en el periodo, en este embudo. Solo cuenta los leads que llegaron por formulario (etiqueta «Mundexo Form», «Meta» o «iform - mundexo»), estén hoy en la etapa que estén. Los que escribieron directo por WhatsApp no traen esas etiquetas. Las dos sumas tienen que coincidir: es la misma población de leads, nada más que el desglose es distinto. Solo cuenta leads de formulario, así que el total es menor que en «Tiempos de respuesta», que cuenta todos los leads que entran (también los que escriben directo por WhatsApp). Todo el equipo usa una sola cuenta de Kommo: no hay desglose por persona.</p>
       <div id="leadsPeriodoStats"></div>
       <div style="display:flex; gap:20px; flex-wrap:wrap; margin-top:14px;">
         <div style="flex:1; min-width:260px;">
@@ -1012,7 +1012,7 @@ let filterBy = 'created_at';
 let calificadosMode = 'actual';
 let agentsCatalog = [];
 // Etiquetas que identifican a un lead de campaña (se comparan sin importar mayúsculas; Educonnect existe con 2 grafías).
-const ETIQUETAS_CAMPANA = ["mundexo form","meta"];   // CLIENTE
+const ETIQUETAS_CAMPANA = ["mundexo form","meta","iform - mundexo"];   // CLIENTE
 let tagsCampanaIds = [];
 
 els.calificadosToggle.addEventListener('click', (e) => {
@@ -1348,7 +1348,7 @@ async function cargarGanados(filtros, desde, hasta) {
 
 /* ============================== RENDER: Leads recibidos de campañas por periodo ============================== */
 // Misma consulta de "performance", pero solo con leads que traen alguna de las etiquetas de campaña
-// (en este cliente: Mundexo Form, Meta). Si además se marcaron etiquetas arriba, cuenta solo las que
+// (en este cliente: Mundexo Form, Meta, iform - mundexo). Si además se marcaron etiquetas arriba, cuenta solo las que
 // estén en ambas listas.
 async function cargarLeadsCampanas(filtros, desde, hasta) {
   els.leadsPorAsesorTable.innerHTML = '<div class="empty loading"><span class="spinner" aria-hidden="true"></span>Cargando…</div>';
